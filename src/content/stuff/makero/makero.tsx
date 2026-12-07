@@ -8,11 +8,7 @@ export default function Makero() {
 
       <p>
         Traders who are first to position themselves correctly in an asset tied
-        to a correlated event are likely to generate returns. This is nothing
-        new, but it's a contributing factor to traders sitting in front of
-        monitors, refreshing news & social media sites across their ten plus
-        tabs looking to take a position before the market prices in the latest
-        alpha. Similarly, algo devs might attempt to build signal engines based
+        to a correlated event are likely to generate returns. Algo devs might attempt to build signal engines based
         on aggregated news data, though extracting consistent and reliable
         insights can be a cumbersome process.
       </p>

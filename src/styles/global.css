@@ -9,17 +9,27 @@
 
 /* ─── Design tokens ─────────────────────────────────────────────────────────── */
 :root {
-    /* Light mode – warm, paper-like */
-    --bg: #f6f1eb;
-    --fg: #28231e;
-    --fg-muted: #9a8f84;
-    --border: #ddd5cc;
+    /* Light mode – riso print: navy ink on oat paper
+       (mirrors PALETTES in src/city/config.ts) */
+    --bg: #ece8dc;
+    --paper: #f8f6ee;
+    --fg: #1f2a4a;
+    --fg-muted: #6b7189;
+    --border: #d3cfc0;
+    --line: #1f2a4a;
+    --hairline: rgb(31 42 74 / 0.14);
+    --sea: #a9d4cf;
+    --land: #c4cfae;
+    --shadow: 0 1px 0 rgb(31 42 74 / 0.08), 0 6px 18px -6px rgb(31 42 74 / 0.28);
 
     /* Typography */
     --font-body:
         "Iowan Old Style", Georgia, Cambria, "Times New Roman", Times, serif;
     --font-ui:
         system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    --font-mono:
+        ui-monospace, "SFMono-Regular", "JetBrains Mono", Menlo, Monaco,
+        Consolas, "Liberation Mono", monospace;
 
     /* Spacing scale (multiples of 0.25rem) */
     --sp-1: 0.25rem;
@@ -30,21 +40,20 @@
     --sp-8: 2rem;
     --sp-10: 2.5rem;
     --sp-12: 3rem;
-    --sp-16: 4rem;
-    --sp-20: 5rem;
-    --sp-24: 6rem;
-
-    /* Layout */
-    --measure: 65ch;
-    --page-px: var(--sp-8);
 }
 
-/* Dark mode – warm, candlelit */
+/* Dark mode – night chart */
 .dark {
-    --bg: #1a1714;
-    --fg: #e4ddd4;
-    --fg-muted: #8a8078;
-    --border: #2d2a26;
+    --bg: #10151f;
+    --paper: #1c2433;
+    --fg: #dde5f2;
+    --fg-muted: #8590a8;
+    --border: #2c3648;
+    --line: #d6dfef;
+    --hairline: rgb(214 223 239 / 0.14);
+    --sea: #1b3a45;
+    --land: #223227;
+    --shadow: 0 1px 0 rgb(0 0 0 / 0.3), 0 8px 22px -6px rgb(0 0 0 / 0.6);
 }
 
 /* ─── Base ──────────────────────────────────────────────────────────────────── */
@@ -52,8 +61,8 @@ html {
     background-color: var(--bg);
     color: var(--fg);
     font-family: var(--font-body);
-    font-size: 19px;
-    line-height: 1.78;
+    font-size: 17px;
+    line-height: 1.7;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -62,56 +71,17 @@ html {
         color 0.25s ease;
 }
 
-body {
-    min-height: 100vh;
-}
-
+html,
+body,
 #root {
-    min-height: 100vh;
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
 }
 
-/* ─── Typography ────────────────────────────────────────────────────────────── */
-h1 {
-    font-family: var(--font-body);
-    font-size: 1.875rem;
-    font-weight: normal;
-    line-height: 1.2;
-    letter-spacing: -0.02em;
-    color: var(--fg);
-    margin-bottom: var(--sp-2);
-}
-
-h2 {
-    /* Used as section labels – restrained, editorial */
-    font-family: var(--font-ui);
-    font-size: 0.6875rem;
-    font-weight: 500;
-    font-style: normal;
-    text-transform: uppercase;
-    letter-spacing: 0.12em;
-    color: var(--fg-muted);
-    margin-bottom: var(--sp-4);
-}
-
-p {
-    color: var(--fg);
-}
-
-.text-muted {
-    color: var(--fg-muted);
-    font-size: 0.9375rem;
-}
-
-.subtitle {
-    color: var(--fg-muted);
-    font-size: 1rem;
-    font-style: italic;
-}
-
-.section-note {
-    color: var(--fg-muted);
-    font-size: 0.875rem;
-    font-style: italic;
+button {
+    font: inherit;
+    color: inherit;
 }
 
 /* ─── Links ─────────────────────────────────────────────────────────────────── */
@@ -129,22 +99,16 @@ a:hover {
     text-decoration-color: var(--fg-muted);
 }
 
-/* ─── Page intro (shared by Home and ArticlePage) ───────────────────────────── */
-.page-intro {
-    margin-bottom: var(--sp-12);
+:focus-visible {
+    outline: 2px solid var(--fg);
+    outline-offset: 2px;
 }
 
-/* ─── Responsive ────────────────────────────────────────────────────────────── */
-@media (max-width: 640px) {
-    :root {
-        --page-px: var(--sp-6);
-    }
-
-    html {
-        font-size: 17px;
-    }
-
-    h1 {
-        font-size: 1.5rem;
-    }
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
 }

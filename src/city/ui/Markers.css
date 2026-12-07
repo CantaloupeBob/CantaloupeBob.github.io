@@ -1,0 +1,295 @@
+/* ─── Marker layer ─────────────────────────────────────────────────────────── */
+.markers {
+    position: absolute;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    z-index: 10;
+}
+
+.marker {
+    position: absolute;
+    top: 0;
+    left: 0;
+    will-change: transform;
+}
+
+/* Teardrop pins: the tip (1.207 × pin below the button's top) touches the anchor. */
+.marker-btn {
+    --pin: 30px;
+    position: absolute;
+    left: calc(var(--pin) / -2);
+    top: calc(var(--pin) * -1.27);
+    display: block;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    cursor: pointer;
+    pointer-events: none;
+    opacity: 0;
+    transform: scale(0.3) translateY(10px);
+    transition:
+        opacity 0.45s ease,
+        transform 0.55s cubic-bezier(0.34, 1.56, 0.64, 1);
+    transition-delay: calc(var(--i) * 90ms);
+}
+
+.show-pins .marker--primary .marker-btn,
+.show-pins .marker--sub.in-parent .marker-btn {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+}
+
+.marker--sub .marker-btn {
+    transition-delay: 0s;
+}
+
+.marker-btn:focus-visible {
+    outline: none;
+}
+
+.marker-btn:focus-visible .marker-label {
+    outline: 2px solid var(--fg);
+    outline-offset: 2px;
+}
+
+.marker-float {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    animation: marker-float 4.2s ease-in-out infinite;
+    animation-delay: calc(var(--i) * -0.7s);
+}
+
+@keyframes marker-float {
+    50% {
+        transform: translateY(-3px);
+    }
+}
+
+/* ─── Pin ─────────────────────────────────────────────────────────────────── */
+.marker-pin {
+    position: relative;
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: var(--pin);
+    height: var(--pin);
+    border-radius: 50% 50% 50% 0;
+    rotate: -45deg;
+    background: var(--accent);
+    color: #fff;
+    border: 2px solid var(--paper);
+    box-shadow: 0 3px 8px -2px rgb(16 22 40 / 0.45);
+    transition:
+        scale 0.25s cubic-bezier(0.34, 1.56, 0.64, 1),
+        box-shadow 0.25s ease;
+    transform-origin: 50% 50%;
+}
+
+.marker-pin > svg {
+    rotate: 45deg;
+}
+
+/* Ground beacon under each pin: a dot plus an expanding survey ring */
+.marker-btn::before,
+.marker--primary .marker-btn::after {
+    content: "";
+    position: absolute;
+    left: calc(var(--pin) / 2);
+    top: calc(var(--pin) * 1.27);
+    width: 10px;
+    height: 5px;
+    margin: -2.5px 0 0 -5px;
+    border-radius: 50%;
+    pointer-events: none;
+}
+
+.marker-btn::before {
+    background: color-mix(in srgb, var(--fg) 55%, transparent);
+}
+
+.marker--primary .marker-btn::after {
+    width: 34px;
+    height: 17px;
+    margin: -8.5px 0 0 -17px;
+    border: 1.5px solid var(--accent);
+    animation: marker-pulse 3.2s ease-out infinite;
+    animation-delay: calc(var(--i) * 0.45s);
+}
+
+@keyframes marker-pulse {
+    0% {
+        transform: scale(0.25);
+        opacity: 0.9;
+    }
+    70%,
+    100% {
+        transform: scale(1.4);
+        opacity: 0;
+    }
+}
+
+.marker--sub .marker-btn {
+    --pin: 22px;
+}
+
+.marker--sub .marker-pin {
+    background: var(--paper);
+    color: var(--accent);
+    border: 1.5px solid var(--accent);
+}
+
+/* ─── Label ───────────────────────────────────────────────────────────────── */
+.marker-label {
+    display: flex;
+    align-items: baseline;
+    gap: 8px;
+    margin-left: 2px;
+    padding: 4px 12px 4px 11px;
+    border-radius: 999px;
+    background: var(--paper);
+    color: var(--fg);
+    box-shadow:
+        0 0 0 1px color-mix(in srgb, var(--fg) 12%, transparent),
+        0 4px 10px -4px rgb(16 22 40 / 0.35);
+    font-family: var(--font-ui);
+    font-size: 13px;
+    font-weight: 700;
+    line-height: 1.3;
+    white-space: nowrap;
+    letter-spacing: -0.005em;
+    opacity: 0;
+    transform: translateX(-6px) scale(0.96);
+    transform-origin: left center;
+    transition:
+        opacity 0.35s ease,
+        transform 0.35s ease,
+        background-color 0.2s ease,
+        color 0.2s ease,
+        box-shadow 0.2s ease;
+    transition-delay: calc((var(--i) * 70ms));
+}
+
+.marker-place {
+    max-width: 0;
+    overflow: hidden;
+    font-family: var(--font-mono);
+    font-weight: 400;
+    font-size: 10.5px;
+    color: var(--fg-muted);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    transition: max-width 0.3s ease;
+}
+
+.show-labels .marker--primary .marker-label {
+    opacity: 1;
+    transform: none;
+}
+
+/* Sub-markers only show their label when relevant */
+.marker--sub .marker-label {
+    font-size: 11.5px;
+    padding: 2px 9px;
+}
+
+.show-labels .marker--sub.in-parent:not(.is-sibling) .marker-label,
+.show-labels .marker--sub.is-hovered .marker-label {
+    opacity: 1;
+    transform: none;
+    transition-delay: 0s;
+}
+
+/* ─── States ──────────────────────────────────────────────────────────────── */
+.marker.is-hovered .marker-pin,
+.marker-btn:hover .marker-pin {
+    scale: 1.16;
+}
+
+.marker.is-hovered .marker-label,
+.marker-btn:hover .marker-label {
+    box-shadow:
+        0 0 0 1.5px var(--accent),
+        0 6px 14px -4px rgb(16 22 40 / 0.4);
+    transition-delay: 0s;
+}
+
+.marker--primary.is-hovered .marker-place,
+.marker--primary .marker-btn:hover .marker-place,
+.marker--primary.is-active .marker-place {
+    max-width: 14em;
+}
+
+.marker.is-active {
+    z-index: 2000 !important;
+}
+
+.marker.is-active .marker-label {
+    background: var(--accent);
+    color: #fff;
+    opacity: 1;
+    transform: none;
+}
+
+.marker.is-active .marker-place {
+    color: rgb(255 255 255 / 0.8);
+}
+
+.marker--primary.is-active .marker-pin {
+    scale: 1.12;
+    box-shadow:
+        0 0 0 3px color-mix(in srgb, var(--accent) 35%, transparent),
+        0 3px 8px -2px rgb(16 22 40 / 0.45);
+}
+
+.marker--sub.is-active .marker-pin {
+    background: var(--accent);
+    color: #fff;
+}
+
+/* When the camera is focused somewhere, quiet the rest of the city */
+.marker.is-dimmed .marker-btn {
+    opacity: 0.38;
+    transition-delay: 0s;
+}
+
+.marker.is-dimmed .marker-label {
+    opacity: 0 !important;
+    transform: translateX(-6px) scale(0.96) !important;
+}
+
+.marker.is-dimmed.is-hovered .marker-btn,
+.marker.is-dimmed .marker-btn:hover {
+    opacity: 1;
+}
+
+.marker.is-dimmed.is-hovered .marker-label,
+.marker.is-dimmed .marker-btn:hover .marker-label {
+    opacity: 1 !important;
+    transform: none !important;
+}
+
+
+@media (max-width: 640px) {
+    .show-labels .marker--sub.in-parent:not(.is-active, .is-hovered) .marker-label {
+        opacity: 0;
+    }
+    .marker-btn {
+        --pin: 26px;
+    }
+    .marker-label {
+        font-size: 11.5px;
+        padding: 2px 7px 2px 6px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .marker-float,
+    .marker--primary .marker-btn::after {
+        animation: none;
+    }
+}

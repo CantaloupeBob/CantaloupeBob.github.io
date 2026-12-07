@@ -1,17 +1,3 @@
-/* ─── Page navigation ───────────────────────────────────────────────────────── */
-.back-link {
-    display: inline-flex;
-    align-items: center;
-    color: var(--fg-muted);
-    text-decoration: none;
-    margin-bottom: var(--sp-10);
-    transition: color 0.15s ease;
-}
-
-.back-link:hover {
-    color: var(--fg);
-}
-
 /* ─── Article prose ────────────────────────────────────────────────────────── */
 /*
   Scoped under .article so these rules never bleed into page UI.
@@ -66,6 +52,23 @@
     margin-top: var(--sp-3);
 }
 
+/* Dated update added after an article was first published */
+.article .article-edit {
+    border: 1px dashed var(--border);
+    border-left: 3px solid var(--fg);
+    border-radius: 4px;
+    padding: var(--sp-4) var(--sp-6);
+}
+
+.article .article-edit h3 {
+    margin-top: 0;
+    color: var(--fg);
+}
+
+.article .article-edit > * + * {
+    margin-top: var(--sp-3);
+}
+
 .article ul,
 .article ol {
     padding-left: var(--sp-6);
@@ -96,8 +99,7 @@
 
 /* Inline code */
 .article code {
-    font-family:
-        ui-monospace, "Cascadia Code", Menlo, Monaco, Consolas, monospace;
+    font-family: var(--font-mono);
     font-size: 0.875em;
     border: 1px solid var(--border);
     border-radius: 3px;

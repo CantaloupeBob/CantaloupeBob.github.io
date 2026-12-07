@@ -1,3 +1,4 @@
+import checkin from "./assets/1-5-month-checkin.png";
 import config from "./assets/config.png";
 import lighter from "./assets/lighter.png";
 import realizedRes from "./assets/realized-res.png";
@@ -5,6 +6,14 @@ import realizedRes from "./assets/realized-res.png";
 export default function PairsBot() {
   return (
     <>
+      <aside className="article-edit">
+        <h3>Edit · added after the original post</h3>
+        <p>
+          I finally started to see meaningful convergence.
+        </p>
+        <img src={checkin} alt="Cumulative PnL at the 1.5 month check-in" />
+      </aside>
+
       <p>
         No. In fact, I'm currently sitting at roughly breakeven on unrealized
         PnL and ~+$200 in realized PnL over ~2.5 months. That said, given that I

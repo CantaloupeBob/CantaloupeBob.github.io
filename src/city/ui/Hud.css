@@ -1,0 +1,461 @@
+/* ─── Shared chrome ───────────────────────────────────────────────────────── */
+/* Soft, rounded "field guide" chrome: pills for actions, cards for content. */
+.hud-pill,
+.hud-card {
+    border: 1px solid var(--hairline);
+    background: color-mix(in srgb, var(--paper) 92%, transparent);
+    backdrop-filter: blur(6px);
+    -webkit-backdrop-filter: blur(6px);
+    box-shadow: var(--shadow);
+    color: var(--fg);
+}
+
+.hud-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    height: 42px;
+    padding: 0 16px;
+    border-radius: 999px;
+    font-family: var(--font-ui);
+    font-size: 13.5px;
+    font-weight: 700;
+    letter-spacing: -0.005em;
+    transition:
+        transform 0.18s ease,
+        box-shadow 0.18s ease,
+        background-color 0.2s ease;
+}
+
+.hud-card {
+    border-radius: 18px;
+}
+
+button.hud-pill {
+    cursor: pointer;
+}
+
+button.hud-pill:hover {
+    transform: translateY(-1px);
+}
+
+button.hud-pill:active {
+    transform: translateY(1px);
+}
+
+/* ─── Menu ────────────────────────────────────────────────────────────────── */
+.menu {
+    position: absolute;
+    top: 16px;
+    left: 16px;
+    z-index: 50;
+}
+
+.menu-btn {
+    position: relative;
+    z-index: 2;
+    padding: 0 16px 0 12px;
+}
+
+.menu-btn .compass {
+    transition: rotate 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.menu-btn:hover .compass {
+    rotate: 25deg;
+}
+
+.menu-btn.is-open {
+    background: var(--fg);
+    color: var(--bg);
+}
+
+.menu-btn.is-open .compass {
+    rotate: 180deg;
+}
+
+.menu-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+}
+
+.menu-panel {
+    position: absolute;
+    z-index: 1;
+    top: 52px;
+    left: 0;
+    width: min(350px, calc(100vw - 32px));
+    max-height: calc(100dvh - 88px);
+    overflow-y: auto;
+    padding: 6px;
+    background: var(--paper);
+    opacity: 0;
+    transform: translateY(-6px) scale(0.98);
+    transform-origin: top left;
+    pointer-events: none;
+    transition:
+        opacity 0.2s ease,
+        transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.menu-panel.is-open {
+    opacity: 1;
+    transform: none;
+    pointer-events: auto;
+}
+
+.menu-head {
+    display: flex;
+    flex-direction: column;
+    gap: 1px;
+    padding: 12px 12px 10px;
+}
+
+.menu-head-title {
+    font-family: var(--font-ui);
+    font-size: 17px;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+.menu-head-sub {
+    font-family: var(--font-ui);
+    font-size: 12px;
+    color: var(--fg-muted);
+}
+
+.menu-foot {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-top: 6px;
+    padding: 10px 12px 8px;
+    border-top: 1px dashed var(--border);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+}
+
+.menu-scale {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.menu-scale-bar {
+    width: 64px;
+    height: 5px;
+    border: 1px solid var(--fg);
+    background: linear-gradient(90deg, var(--fg) 25%, transparent 25% 50%, var(--fg) 50% 75%, transparent 75%);
+}
+
+.menu-theme {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.menu-list,
+.menu-subs {
+    list-style: none;
+}
+
+.menu-list {
+    display: grid;
+    gap: 2px;
+}
+
+.menu-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 8px 10px;
+    background: none;
+    border: 0;
+    border-radius: 12px;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+    line-height: 1.3;
+    transition: background-color 0.15s ease;
+}
+
+.menu-item:hover {
+    background: color-mix(in srgb, var(--accent, var(--fg)) 11%, transparent);
+}
+
+.menu-item.is-current {
+    background: color-mix(in srgb, var(--accent, var(--fg)) 16%, transparent);
+}
+
+/* Miniature teardrop pin, matching the city markers */
+.menu-pin {
+    flex: none;
+    display: grid;
+    place-items: center;
+    width: 26px;
+    height: 26px;
+    margin: 0 2px;
+    border-radius: 50% 50% 50% 0;
+    rotate: -45deg;
+    background: var(--accent);
+    color: #fff;
+}
+
+.menu-pin > svg {
+    rotate: 45deg;
+}
+
+.menu-pin--home {
+    border-radius: 50%;
+    rotate: none;
+    background: var(--fg);
+    color: var(--bg);
+}
+
+.menu-text {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+}
+
+.menu-name {
+    font-family: var(--font-ui);
+    font-weight: 700;
+    font-size: 14.5px;
+    letter-spacing: -0.01em;
+}
+
+.menu-place {
+    font-family: var(--font-mono);
+    font-weight: 400;
+    font-size: 10.5px;
+    color: var(--fg-muted);
+    margin-left: 8px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+.menu-blurb {
+    font-family: var(--font-ui);
+    font-size: 12px;
+    color: var(--fg-muted);
+}
+
+.menu-code {
+    font-family: var(--font-mono);
+    font-size: 10px;
+    padding: 1px 7px;
+    border-radius: 999px;
+    color: var(--fg-muted);
+    background: color-mix(in srgb, var(--fg) 7%, transparent);
+}
+
+.menu-subs {
+    padding: 0 10px 6px 52px;
+}
+
+.menu-sub {
+    display: block;
+    width: 100%;
+    background: none;
+    border: 0;
+    padding: 3px 0 3px 12px;
+    text-align: left;
+    cursor: pointer;
+    font-family: var(--font-ui);
+    font-size: 12.5px;
+    color: var(--fg-muted);
+    border-left: 2px dotted var(--border);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.menu-sub:hover,
+.menu-sub.is-current {
+    color: var(--fg);
+    border-left: 2px solid var(--accent);
+}
+
+/* ─── HUD ─────────────────────────────────────────────────────────────────── */
+.hud-back {
+    position: absolute;
+    z-index: 40;
+    top: 16px;
+    left: 136px;
+    animation: hud-in 0.35s ease both;
+}
+
+@keyframes hud-in {
+    from {
+        opacity: 0;
+        transform: translateX(-6px);
+    }
+}
+
+.hud-status {
+    position: absolute;
+    z-index: 20;
+    left: 16px;
+    bottom: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding: 10px 16px 11px;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.6s ease;
+}
+
+.hud-status.is-in {
+    opacity: 1;
+}
+
+.hud-title {
+    font-family: var(--font-ui);
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+}
+
+.hud-where {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-family: var(--font-mono);
+    font-size: 10.5px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--fg-muted);
+}
+
+.hud-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50% 50% 50% 0;
+    rotate: -45deg;
+}
+
+.hud-skip {
+    position: absolute;
+    z-index: 40;
+    right: 16px;
+    bottom: 16px;
+    height: 34px;
+    padding: 0 14px;
+    font-size: 12px;
+    color: var(--fg-muted);
+}
+
+.hud-skip:hover {
+    color: var(--fg);
+}
+
+.hud-hint {
+    position: absolute;
+    z-index: 20;
+    left: 50%;
+    bottom: 18px;
+    transform: translateX(-50%);
+    height: 36px;
+    font-size: 12.5px;
+    font-weight: 600;
+    white-space: nowrap;
+    pointer-events: none;
+    animation: hud-hint 0.6s 0.4s ease both;
+}
+
+@keyframes hud-hint {
+    from {
+        opacity: 0;
+        transform: translate(-50%, 6px);
+    }
+}
+
+.hud-hint-sep {
+    color: var(--fg-muted);
+}
+
+/* Panel covers the bottom on mobile / right side on desktop */
+@media (max-width: 859px) {
+    .city.is-focused .hud-status {
+        opacity: 0;
+    }
+}
+
+@media (max-width: 640px) {
+    .hud-hint {
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 4px 8px;
+        width: max-content;
+        max-width: calc(100% - 32px);
+        height: auto;
+        padding: 8px 14px;
+        white-space: normal;
+        font-size: 11.5px;
+        bottom: 88px;
+        border-radius: 16px;
+    }
+    .menu-btn-text {
+        display: none;
+    }
+    .menu-btn {
+        width: 42px;
+        padding: 0;
+        justify-content: center;
+    }
+    .hud-back {
+        left: 68px;
+        font-size: 12.5px;
+        padding: 0 14px;
+    }
+}
+
+/* ─── City frame ──────────────────────────────────────────────────────────── */
+.city {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg);
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.city .panel,
+.city .menu-panel {
+    user-select: text;
+    -webkit-user-select: text;
+    touch-action: auto;
+}
+
+.city-canvas {
+    position: absolute;
+    inset: 0;
+}
+
+.city-canvas canvas {
+    display: block;
+    outline: none;
+}
+
+.city-fallback {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    text-align: center;
+    font-family: var(--font-mono);
+    font-size: 13px;
+    color: var(--fg-muted);
+}

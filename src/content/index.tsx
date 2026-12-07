@@ -9,6 +9,7 @@ export interface StuffMeta {
   date: string;
   year?: string;
   externalLink?: string;
+  /** Short keywords shown on the project's lot in the city. */
 }
 
 export interface WorkMeta {

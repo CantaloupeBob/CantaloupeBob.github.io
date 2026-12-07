@@ -1,17 +1,21 @@
 import { createBrowserRouter, Navigate } from "react-router";
-import Layout from "../components/Layout";
-import Home from "../pages/Home";
-import ArticlePage from "../pages/ArticlePage";
+import CityPage from "../pages/CityPage";
 
+// Every route renders the same city; the URL only decides where the camera
+// goes (see src/city/navigation.ts). Unknown paths are redirected by CityPage.
 export const router = createBrowserRouter([
   {
     path: "/",
-    element: <Layout />,
+    element: <CityPage />,
     children: [
-      { index: true, element: <Home /> },
-      { path: "stuff/:slug", element: <ArticlePage type="stuff" /> },
-      { path: "work/:slug", element: <ArticlePage type="work" /> },
-      // Catch-all: redirect any unknown path back to home
+      { index: true, element: null },
+      { path: "about", element: null },
+      { path: "work", element: null },
+      { path: "work/:slug", element: null },
+      { path: "stuff", element: null },
+      { path: "stuff/:slug", element: null },
+      { path: "open-source", element: null },
+      { path: "contact", element: null },
       { path: "*", element: <Navigate to="/" replace /> },
     ],
   },

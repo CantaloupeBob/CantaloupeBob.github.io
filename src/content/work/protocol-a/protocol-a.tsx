@@ -6,7 +6,7 @@ export default function ProtocolA() {
         included building a modular onchain margin engine for multi asset
         collateralized lending, and integrating one click leverage execution
         paths within protocols such as Morpho, Aave, and Compound, all while
-        following an internal EIP712 compliant intent system.
+        following a flexible EIP712 compliant intent system.
       </p>
       <p>
         I've built a flashloan and rollover system to support said external

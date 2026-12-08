@@ -38,18 +38,18 @@ export const stuffItems: StuffMeta[] = [
     externalLink: "https://makero.xyz/",
   },
   {
+    slug: "protocol",
+    title: "Protocol",
+    externalLink: "",
+    description: <>Core/Spot collateral netting on Hyperliquid</>,
+    date: "December 8th, 2026",
+  },
+  {
     slug: "strUSD-leverage",
     title: "Tori Finance strUSD Leverage",
     externalLink: "https://strusd-leverage-ui.netlify.app/",
     description: <>One-Click leverage on strUSD using flashloans</>,
     date: "September 1st, 2026",
-  },
-  {
-    slug: "allo-exposure",
-    title: "Allo Exposure",
-    externalLink: "http://alloexposure.xyz/",
-    description: <>One shot into a basket of Kinetiq ecosystem tokens</>,
-    date: "May 31st, 2026",
   },
 ];
 

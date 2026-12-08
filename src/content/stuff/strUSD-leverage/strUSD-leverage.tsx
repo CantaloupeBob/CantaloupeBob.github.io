@@ -1,6 +1,6 @@
 import video from "./assets/strUSD_lev_demo.mp4";
 
-export default function AlloExposure() {
+export default function StrUSDLeverage() {
   return (
     <>
       <p>
